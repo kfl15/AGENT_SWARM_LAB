@@ -1,6 +1,8 @@
 import asyncio
 import subprocess
 import sys
+import json
+from pathlib import Path
 
 
 
@@ -67,6 +69,7 @@ reply with one word: scan or finish
 
     else:
         print("Guard: invalid action. Stopping.")
+        state["status"] = "stopped by guard"
         break
 else:
     print("Guard: step limit reached.")
@@ -75,3 +78,7 @@ print("\nFinal state: ", state , "\n")
 if state["status"] == "completed":
      print("Starting the registry workflow.")
      subprocess.run([sys.executable, "workflow.py"], check=True)
+     workflow_state = json.loads(
+          Path("workflow_state.json").read_text(encoding="utf-8")
+     )
+     print("Registry workflow status: ", workflow_state["status"])

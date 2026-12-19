@@ -131,3 +131,5 @@ Repository root: `/mnt/STUDY/2027/8_AGENTS_SWARMP`; remote: `https://github.com/
 
 - **2026-12-19:** Inspected current code and started the bounded MCP agent-loop lesson.
 - **2026-12-19:** User created and tested `real_agent.py` and connected it to the workflow. A new-file proposal was rejected successfully; approval/save through this entry point remains untested.
+- **2026-12-19:** Pushed commit `f159e80`. Later the user added workflow status reporting and tested a rejected proposal, then added an invalid-action state; a simulated invalid action confirmed the guard reports `stopped by guard` and does not launch the workflow. These later edits and the modified sample file were not included in that push. Approval/save through `real_agent.py` remains untested; other error paths can still leave scan status `started`.
+- **2026-12-19:** Moved the standalone learning scripts and older `run_agent.py` entry point into `exercises/`. The current agent and workflow dependencies remain at the project root. Exercise scripts retain their original code and relative-path assumptions; run them from the project root with `PYTHONPATH=.` when needed.
