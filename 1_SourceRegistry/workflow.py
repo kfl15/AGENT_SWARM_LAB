@@ -71,14 +71,25 @@ else:
             continue
 
         content = path.read_text(encoding="utf-8")
+        if len(content) > 5000:
+            print("Guard: File is too long: ", name)
+            trace(f"Guard: file too long: {name}")
+            save_state("Stopped by guard")
+            raise SystemExit
 
         previous = memory.get(name)
 
         if previous and previous.get("fingerprint") == fingerprint(path):
             summary = previous["summary"]
             print("Reusing summary: ", name)
+        elif content.strip() and len(content.strip()) <= 30:
+            summary = content.strip()
+            print("Using short text directly: ", name)
         elif content.strip():
-            summary = ask_llm("Summary in one sentence: \n" + content)
+            summary = ask_llm(
+                "Summarize only the information in this text. "
+                "Do not add outside facts:\n" + content
+            )
             print("Created summary: ", name)
 
         else:

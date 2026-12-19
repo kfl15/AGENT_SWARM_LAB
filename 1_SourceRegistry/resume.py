@@ -2,6 +2,10 @@ import json
 from pathlib import Path
 from fingerprint import fingerprint
 
+def trace(message):
+    with open("trace.log", "a", encoding="utf-8") as log:
+        log.write(message + "\n")
+
 state_file = Path("workflow_state.json")
 pending_file = Path("pending_registry.json")
 
@@ -24,6 +28,7 @@ else:
         print("Files changed since the proposal. Run workflow.py again")
         state["status"] = "stale proposal"
         state_file.write_text(json.dumps(state, indent=2), encoding="utf-8")
+        trace("Resume stopped: porposal is stale")
         raise SystemExit
 
     print(json.dumps(proposal, indent=2, ensure_ascii=False))
@@ -41,3 +46,4 @@ else:
         print("registry not saved")
 
     state_file.write_text(json.dumps(state, indent=2), encoding="utf-8")
+    trace(f"Resume result: {state['status']}")

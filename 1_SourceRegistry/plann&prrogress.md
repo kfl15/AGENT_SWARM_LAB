@@ -119,6 +119,15 @@ The user asked for an investigation of a source registry in another project. Fin
 
 - **2026-12-19:** Connected `run_agent.py` to the workflow; LLM selected run in a successful test. Added content fingerprints to workflow, memory check, and resume; registry was migrated and saved. An isolated same-size change test passed.
 
+- **2026-12-19:** Added direct summaries for short texts, a 5,000-character guard in the workflow, and tracing of resume decisions. The user tested the size guard; resume rejection tracing was tested in an isolated directory. The user requested a handover for a new chat.
+
 ## Next step
 
-The user has a basic local registry workflow with MCP scan, content-fingerprint change detection, Ollama summaries and reuse, verification, file limit, human approval, trace, saved state and interrupted-approval resume. `run_agent.py` uses an LLM for a single run/stop decision; it is not yet a full LLM-driven loop. The fingerprint memory check was tested with a same-size edit. Next perform a concise end-to-end check and explain remaining limitations. User prefers short code and types it by hand. Repository root is the parent `8_AGENTS_SWARMP`; user prefers to do Git pushes themselves.
+The user prefers short lessons and normally types code by hand. The new `real_agent.py` runs a bounded LLM scan/finish loop with MCP scanning, basic result type checks, a repeated-scan guard, and in-memory plan/task state. After the scan task completes, it starts `workflow.py`, which scans again. The model repeatedly chose scan and the guard selected finish; the plan does not control workflow execution.
+
+The user tested both the no-change path and a new-file proposal rejected at the human gate. `sample_files/agent_loop_test.txt` remains unregistered as of that test. Next, test approval/save through this entry point if the user chooses, then distinguish scan state from the outcome of the registry workflow. Invalid-result and error paths also need testing. The workflow still has the limitations recorded above: LLM summaries require review, resume covers approval only, and the planner is not integrated with workflow execution. Continue one small lesson at a time.
+
+Repository root: `/mnt/STUDY/2027/8_AGENTS_SWARMP`; remote: `https://github.com/kfl15/AGENT_SWARM_LAB.git`. Generated state, trace and registry files are ignored by Git.
+
+- **2026-12-19:** Inspected current code and started the bounded MCP agent-loop lesson.
+- **2026-12-19:** User created and tested `real_agent.py` and connected it to the workflow. A new-file proposal was rejected successfully; approval/save through this entry point remains untested.
