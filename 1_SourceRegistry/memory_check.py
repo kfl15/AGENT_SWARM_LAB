@@ -1,6 +1,8 @@
 import json 
 from pathlib import Path
 
+from fingerprint import fingerprint
+
 def check_changes():
     registry = Path("registry.json")
 
@@ -9,14 +11,14 @@ def check_changes():
     else:
         saved = []
 
-    memory = {item["name"]: item["size_bytes"] for item in saved}
+    memory = {item["name"]: item for item in saved}
     changes = []
 
     for file in sorted(Path("sample_files").iterdir()):
         if file.is_file() and file.suffix.lower() in {".txt", ".md"}:
             if file.name not in memory:
                 changes.append(f"{file.name} : new")
-            elif file.stat().st_size != memory[file.name]:
+            elif fingerprint(file) != memory[file.name].get("fingerprint"):
                 changes.append(f"{file.name} : changed")
 
 

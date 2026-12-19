@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+from fingerprint import fingerprint
 
 state_file = Path("workflow_state.json")
 pending_file = Path("pending_registry.json")
@@ -13,11 +14,11 @@ else:
     
     folder = Path("sample_files")
     current = {
-        file.name: file.stat().st_size
+        file.name: fingerprint(file)
         for file in folder.iterdir()
         if file.is_file() and file.suffix.lower() in {".txt", ".md"}
     }
-    proposed = {item["name"]: item["size_bytes"] for item in proposal  }
+    proposed = {item["name"]: item.get("fingerprint") for item in proposal  }
 
     if current != proposed:
         print("Files changed since the proposal. Run workflow.py again")

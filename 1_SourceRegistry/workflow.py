@@ -5,6 +5,7 @@ from pathlib import Path
 from llm import ask_llm
 from mcp_client import scan_files
 from memory_check import check_changes
+from fingerprint import fingerprint
 
 
 def trace(message):
@@ -73,7 +74,7 @@ else:
 
         previous = memory.get(name)
 
-        if previous and previous["size_bytes"] == path.stat().st_size:
+        if previous and previous.get("fingerprint") == fingerprint(path):
             summary = previous["summary"]
             print("Reusing summary: ", name)
         elif content.strip():
@@ -88,7 +89,8 @@ else:
             "type": path.suffix,
             "path": str(path),
             "size_bytes": path.stat().st_size,
-            "summary": summary
+            "summary": summary,
+            "fingerprint" : fingerprint(path),
         })
 
     print(json.dumps(source, indent=2, ensure_ascii=False))

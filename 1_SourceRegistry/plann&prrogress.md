@@ -117,6 +117,8 @@ The user asked for an investigation of a source registry in another project. Fin
 
 - **2026-12-19:** Verified stale-proposal handling using an isolated test; memory detects new, size-changed and deleted supported files. Added a file-count guard, basic proposal verification, result trace, and summary reuse. User ran the workflow and saved the registry.
 
+- **2026-12-19:** Connected `run_agent.py` to the workflow; LLM selected run in a successful test. Added content fingerprints to workflow, memory check, and resume; registry was migrated and saved. An isolated same-size change test passed.
+
 ## Next step
 
-The user has a working fixed registry workflow: MCP scanning, size-based change detection including deletion, Ollama summaries with reuse, basic verification, file-count limit, approval, trace, status and interrupted-approval resumption. It currently handles TXT/MD only. Filename/size checks cannot detect changes that keep the same size. The LLM-controlled action loop in `agent.py` is still a separate learning example, not the driver of `workflow.py`; do not claim the full agent architecture is integrated. Next, explain this milestone and proceed with a small lesson, such as improving change detection or connecting the loop, as the user chooses. Keep code short and user-typed.
+The user has a basic local registry workflow with MCP scan, content-fingerprint change detection, Ollama summaries and reuse, verification, file limit, human approval, trace, saved state and interrupted-approval resume. `run_agent.py` uses an LLM for a single run/stop decision; it is not yet a full LLM-driven loop. The fingerprint memory check was tested with a same-size edit. Next perform a concise end-to-end check and explain remaining limitations. User prefers short code and types it by hand. Repository root is the parent `8_AGENTS_SWARMP`; user prefers to do Git pushes themselves.
