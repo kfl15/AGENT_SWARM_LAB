@@ -1,0 +1,2 @@
+# Shared environment for all lab modules. Add dependencies with each lesson.
+-r 1_SourceRegistry/requirements.txt

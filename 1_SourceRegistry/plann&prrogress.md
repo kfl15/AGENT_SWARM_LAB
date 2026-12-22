@@ -1,5 +1,7 @@
 # Source Registry Agent — Plan and Progress
 
+> **Archived on 2026-12-22.** Continue in the [current Source Registry plan](planandprogress.md) and [lab roadmap](../plan&progress.md). The paths and checkpoints below describe the original sample project.
+
 ## Purpose of this file
 
 This is the handover and progress record for the Source Registry Agent learning project. Read this file and [SOURCE_REGISTRY_NOTES.md](SOURCE_REGISTRY_NOTES.md) when continuing in a new chat. Update the progress here as work proceeds, including decisions, completed lessons, problems, and the next step.
